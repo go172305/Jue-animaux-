@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attrape les Animaux</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.game-area {
+    height: 300px;
+    background: #ffeaa7;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.animal {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🎮 Attrape les Animaux</h1>
+
+<p>Score: <span id="score">0</span></p>
+<p>Temps: <span id="time">20</span></p>
+
+<button onclick="startGame()">Start</button>
+<button onclick="resetGame()">Reset</button>
+
+<div class="game-area" id="gameArea"></div>
+</div>
+
+<script>
+
+let score = 0;
+let time = 20;
+let gameActive = false;
+let timer;
+let spawner;
+
+const animals = ["🐸","🦊","🐵","🐶","🐱","🐷"];
+
+// START
+function startGame() {
+
+    resetGame();
+
+    gameActive = true;
+
+    timer = setInterval(() => {
+        if (!gameActive) return;
+
+        time--;
+        document.getElementById("time").innerText = time;
+
+        if (time <= 0) {
+            endGame();
+        }
+    }, 1000);
+
+    spawner = setInterval(() => {
+        if (gameActive) spawnAnimal();
+    }, 700);
+}
+
+// SPAWN
+function spawnAnimal() {
+
+    const animal = document.createElement("div");
+    animal.classList.add("animal");
+    animal.innerText = animals[Math.floor(Math.random() * animals.length)];
+
+    animal.style.left = Math.random() * 80 + "%";
+    animal.style.top = Math.random() * 80 + "%";
+
+    animal.onclick = () => {
+        if (!gameActive) return;
+        score++;
+        document.getElementById("score").innerText = score;
+        animal.remove();
+    };
+
+    document.getElementById("gameArea").appendChild(animal);
+
+    setTimeout(() => animal.remove(), 1000);
+}
+
+// END
+function endGame() {
+    gameActive = false;
+    clearInterval(timer);
+    clearInterval(spawner);
+    alert("Fin du jeu ! Score: " + score);
+}
+
+// RESET
+function resetGame() {
+    score = 0;
+    time = 20;
+    gameActive = false;
+
+    clearInterval(timer);
+    clearInterval(spawner);
+
+    document.getElementById("score").innerText = 0;
+    document.getElementById("time").innerText = 20;
+    document.getElementById("gameArea").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
